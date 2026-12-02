@@ -264,7 +264,7 @@ class ParserMacro:
 
     def writeMacFiles(self, outputDir):
         for file in self.parserAllFiles:
-            writtingFile = file[len(self.fullMacroDir):]
+            writtingFile = os.path.join('./mac',os.path.basename(file[len(self.fullMacroDir):]))
             folder = os.path.dirname(os.path.join(outputDir, writtingFile))
             os.makedirs(folder, exist_ok=True)
             with open(os.path.join(outputDir, writtingFile), 'w') as f:
